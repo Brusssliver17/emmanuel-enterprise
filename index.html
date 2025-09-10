@@ -9,14 +9,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <style>
     :root{
-      --bg:#0a0f1e; --card:#111827; --muted:#9aa7bd; --accent1:#ec4899; --accent2:#8b5cf6;
+      --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --accent1:#10b981; --accent2:#3b82f6;
       --glass: rgba(255,255,255,0.06);
       --radius:16px;
       color-scheme: dark;
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
     }
     *{box-sizing:border-box}
-    body{margin:0;background:url('https://www.transparenttextures.com/patterns/dark-mosaic.png'), linear-gradient(180deg,var(--bg),#060b17);color:#e6eef8;line-height:1.5}
+    body{margin:0;background:url('https://www.transparenttextures.com/patterns/asfalt-light.png'), linear-gradient(180deg,var(--bg),#0a1120);color:#e6eef8;line-height:1.5}
     .container{max-width:1100px;margin:0 auto;padding:32px}
 
     header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
@@ -30,56 +30,48 @@
     .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
     .hero h1{font-size:40px;margin:0}
     .hero p{color:var(--muted);margin:14px 0 22px}
-    .cta{display:flex;gap:12px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
     .btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;padding:12px 18px;border-radius:12px;color:white;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
     .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
 
     .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
 
-    /* features */
     .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
     .feature{padding:18px;border-radius:12px;background:rgba(255,255,255,0.02);text-align:center}
     .feature i{font-size:28px;color:var(--accent1)}
     .feature h4{margin:6px 0 0}
     .muted{color:var(--muted)}
 
-    /* gallery */
     .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
     .gallery img{width:100%;display:block;border-radius:10px;cursor:pointer;transition:transform .25s, box-shadow .25s}
     .gallery img:hover{transform:translateY(-6px);box-shadow:0 6px 20px rgba(0,0,0,.5)}
 
-    /* contact */
     form{display:grid;gap:12px}
     input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit}
     input::placeholder, textarea::placeholder{color:var(--muted)}
 
-    footer{padding:28px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+    footer{padding:28px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 
-    /* responsive */
     @media (max-width:980px){
       .hero{grid-template-columns:1fr;}
       .features{grid-template-columns:repeat(2,1fr)}
       .gallery{grid-template-columns:repeat(2,1fr)}
     }
     @media (max-width:560px){
-      header{padding:12px 0}
       .features{grid-template-columns:1fr}
       .gallery{grid-template-columns:1fr}
       nav{display:none}
     }
 
-    /* subtle animations */
     .fade-up{opacity:0;transform:translateY(12px);animation:fadeUp .7s forwards}
     .stagger-1{animation-delay:.08s}.stagger-2{animation-delay:.16s}.stagger-3{animation-delay:.24s}
     @keyframes fadeUp{to{opacity:1;transform:none}}
 
-    /* modal */
-    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(rgba(2,6,23,0.8),rgba(2,6,23,0.8));z-index:40}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.9);z-index:40}
     .modal.open{display:flex}
     .modal .imgwrap{max-width:900px;width:90%;border-radius:12px;overflow:hidden}
     .modal img{width:100%;display:block}
 
-    /* tiny utilities */
     .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.04);font-weight:600}
   </style>
 </head>
@@ -159,12 +151,17 @@
             <input type="text" id="name" placeholder="Your name" required>
             <input type="email" id="email" placeholder="Your email" required>
             <textarea id="message" rows="4" placeholder="Message"></textarea>
-            <div style="display:flex;gap:10px;align-items:center">
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
               <button class="btn" type="submit"><i class="bi bi-send"></i> Send message</button>
               <div class="muted" id="formStatus" style="font-size:13px"></div>
             </div>
           </form>
-          <p class="muted" style="margin-top:12px"><i class="bi bi-telephone"></i> Call me: <strong>+234-8083487193</strong></p>
+          <p class="muted" style="margin-top:12px">
+            <a href="tel:+2348012345678" style="color:inherit;text-decoration:none"><i class="bi bi-telephone"></i> Call me: <strong>+234-8012345678</strong></a>
+          </p>
+          <p class="muted" style="margin-top:6px">
+            <a href="https://wa.me/2348012345678" target="_blank" style="color:inherit;text-decoration:none"><i class="bi bi-whatsapp"></i> WhatsApp me</a>
+          </p>
         </div>
       </section>
 
@@ -176,7 +173,6 @@
     </footer>
   </div>
 
-  <!-- Modal for gallery -->
   <div class="modal" id="modal">
     <div class="imgwrap card">
       <button id="closeModal" style="position:absolute;right:22px;top:18px;background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button>
@@ -185,7 +181,6 @@
   </div>
 
   <script>
-    // gallery modal
     document.querySelectorAll('.gallery img').forEach(img=>{
       img.addEventListener('click',e=>{
         const src = e.target.src.replace('/600/400','/1200/800');
@@ -196,7 +191,6 @@
     document.getElementById('closeModal').addEventListener('click', ()=>document.getElementById('modal').classList.remove('open'))
     document.getElementById('modal').addEventListener('click', (e)=>{ if(e.target.id==='modal') e.target.classList.remove('open') })
 
-    // download button
     document.getElementById('downloadBtn').addEventListener('click', ()=>{
       const html = `<!doctype html>\n${document.documentElement.outerHTML}`;
       const blob = new Blob([html], {type: 'text/html'});
@@ -207,7 +201,6 @@
       URL.revokeObjectURL(a.href);
     })
 
-    // preview button
     document.getElementById('previewBtn').addEventListener('click', ()=>{
       const html = `<!doctype html>\n${document.documentElement.outerHTML}`;
       const w = window.open();
@@ -216,7 +209,6 @@
       w.document.close();
     })
 
-    // contact form
     document.getElementById('contactForm').addEventListener('submit', function(e){
       e.preventDefault();
       const status = document.getElementById('formStatus');
@@ -227,28 +219,26 @@
       setTimeout(()=>{ status.textContent = 'Message sent — thanks!'; this.reset(); }, 900);
     })
 
-    // dark toggle
     const darkToggle = document.getElementById('darkToggle');
     darkToggle.addEventListener('click', ()=>{
-      const isDark = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() === '#0a0f1e';
+      const isDark = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() === '#0f172a';
       if(isDark){
         document.documentElement.style.setProperty('--bg','#f8fafc');
         document.documentElement.style.setProperty('--card','#ffffff');
         document.documentElement.style.setProperty('--muted','#475569');
-        document.documentElement.style.setProperty('--accent1','#ec4899');
-        document.documentElement.style.setProperty('--accent2','#8b5cf6');
+        document.documentElement.style.setProperty('--accent1','#10b981');
+        document.documentElement.style.setProperty('--accent2','#3b82f6');
         document.body.style.background = 'linear-gradient(180deg,#f8fafc,#e2e8f0)';
         darkToggle.innerHTML = '<i class="bi bi-brightness-high"></i> Light';
       } else {
-        document.documentElement.style.setProperty('--bg','#0a0f1e');
-        document.documentElement.style.setProperty('--card','#111827');
-        document.documentElement.style.setProperty('--muted','#9aa7bd');
-        document.body.style.background = "url('https://www.transparenttextures.com/patterns/dark-mosaic.png'), linear-gradient(180deg,#0a0f1e,#060b17)";
+        document.documentElement.style.setProperty('--bg','#0f172a');
+        document.documentElement.style.setProperty('--card','#1e293b');
+        document.documentElement.style.setProperty('--muted','#94a3b8');
+        document.body.style.background = "url('https://www.transparenttextures.com/patterns/asfalt-light.png'), linear-gradient(180deg,#0f172a,#0a1120)";
         darkToggle.innerHTML = '<i class="bi bi-moon-stars"></i> Dark';
       }
     })
 
-    // animations on load
     window.addEventListener('load', ()=>{
       document.querySelectorAll('.fade-up').forEach((el,i)=>{ el.style.animationDelay = (i*60)+'ms'; el.classList.add('visible'); });
     })
